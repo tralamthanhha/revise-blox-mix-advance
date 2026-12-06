@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>221 · Ôn tập concept · Nửa đầu học kỳ</title>
+<style>
+  :root{
+    --navy:#14213d; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f7fb; --card:#ffffff;
+    --c0:#0891b2; --c1:#2563eb; --c2:#ea580c; --c3:#ca8a04; --c4:#059669; --c5:#7c3aed; --c6:#db2777; --c7:#0f766e;
+    --ok:#16a34a; --bad:#dc2626;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Calibri,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+  body.big{font-size:21px}
+  header{background:var(--navy);color:#fff;padding:22px 28px 18px}
+  header h1{margin:0 0 4px;font-size:1.6em}
+  header .sub{opacity:.85;font-size:.95em}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .tools button{padding:8px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:600;font-size:.85em;background:#334155;color:#fff}
+  .tools button.main{background:#facc15;color:#111}
+  nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:8px 20px;align-items:center}
+  nav a{text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;font-size:.85em;font-weight:600}
+  nav a:hover{background:var(--bg)}
+  nav .prog{margin-left:auto;font-size:.85em;font-weight:700;display:flex;align-items:center;gap:8px}
+  .bar{width:140px;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+  main{max-width:1000px;margin:0 auto;padding:20px 18px 120px}
+  section{background:var(--card);border-radius:14px;padding:22px 26px;margin:22px 0;border-top:6px solid var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  section h2{margin:0 0 6px;font-size:1.4em}
+  section h3{margin:26px 0 8px;font-size:1.15em;padding-bottom:4px;border-bottom:2px solid var(--line)}
+  h4{margin:18px 0 6px;font-size:1em}
+  #s0{border-color:var(--c0)} #s1{border-color:var(--c1)} #s2{border-color:var(--c2)} #s3{border-color:var(--c3)}
+  #s4{border-color:var(--c4)} #s5{border-color:var(--c5)} #s6{border-color:var(--c6)} #s7{border-color:var(--c7)}
+  .lead{font-size:1.05em;color:#374151}
+  table{border-collapse:collapse;width:100%;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9}
+  code{background:#eef2f7;padding:1px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.92em}
+  .idea{background:#fefce8;border-left:5px solid #facc15;padding:10px 14px;border-radius:8px;margin:12px 0}
+  .warn{background:#fff1f2;border-left:5px solid #f43f5e;padding:10px 14px;border-radius:8px;margin:12px 0}
+  .q{font-weight:700;margin:16px 0 4px;color:var(--navy)}
+  ul,ol{padding-left:24px} li{margin:3px 0}
+
+  /* Scoolcode-style blocks */
+  .blk{display:flex;flex-direction:column;gap:3px;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow-x:auto}
+  .bl{align-self:flex-start;padding:5px 12px;border-radius:7px;color:#fff;font-weight:600;font-size:.88em;white-space:nowrap;border:1px solid rgba(0,0,0,.18);font-family:"Segoe UI",Arial,sans-serif;transition:transform .1s}
+  /* colours matched to Scoolcode */
+  :root{--k-ev:#3cc43c; --k-mo:#2f8ff0; --k-lo:#16c4c4; --k-ct:#f5a623; --k-se:#1fcf9c; --k-va:#c4185c; --k-op:#55606e; --k-pe:#11924f}
+  .bl.ev{background:var(--k-ev)} .bl.mo{background:var(--k-mo)} .bl.lo{background:var(--k-lo)} .bl.ct{background:var(--k-ct)}
+  .bl.se{background:var(--k-se)} .bl.va,.bl.li{background:var(--k-va)} .bl.op{background:var(--k-op)} .bl.pe{background:var(--k-pe)}
+  .bl.ot{background:#94a3b8} .bl.nt{background:#e5e7eb;color:#374151;font-weight:600}
+  .bl.hat{border-top-left-radius:18px;border-top-right-radius:18px;padding-top:8px}
+  .ctx{color:#475569;font-size:.85em;font-style:italic;padding:2px 2px}
+  .lab{font-weight:800;color:#334155;font-size:.82em;margin-top:8px;text-transform:none}
+  .lab:first-child{margin-top:0}
+  /* inputs: white = type a value; dropdown = darker pill with ▾; reporters = small coloured block */
+  .sq,.rd{background:#fff;color:#1f2937;border-radius:10px;padding:0 8px;margin:0 2px;font-weight:500}
+  .dd{background:rgba(0,0,0,.2);color:#fff;border-radius:10px;padding:0 8px;margin:0 2px;font-weight:600;border:1px solid rgba(255,255,255,.35)}
+  .dd::after{content:" ▾";font-size:.8em}
+  .rp{color:#fff;border-radius:10px;padding:1px 8px;margin:0 2px;font-weight:600;border:1px solid rgba(0,0,0,.2)}
+  .rp.va{background:var(--k-va)} .rp.mo{background:var(--k-mo)} .rp.lo{background:var(--k-lo)} .rp.se{background:var(--k-se)} .rp.op{background:var(--k-op)}
+  .rp .sq,.rp .rd{background:#fff;color:#1f2937}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .legend .bl{align-self:auto}
+  .bl.new{box-shadow:0 0 0 3px #22c55e inset}
+
+  /* error cards */
+  .err{border:2px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;background:#fff}
+  .err.solved{border-color:#86efac;background:#f0fdf4}
+  .err .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .err .ttl{font-weight:800;font-size:1.05em}
+  .badge{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:999px;background:#e5e7eb;color:#374151}
+  .badge.ok{background:var(--ok);color:#fff}
+  .story{margin:8px 0}
+  .story b{color:var(--navy)}
+  .step{font-weight:700;margin:12px 0 4px}
+  .step.off{opacity:.4}
+  .pick .bl.cl{cursor:pointer}
+  .pick .bl.cl:hover{transform:translateX(4px);box-shadow:0 0 0 3px #93c5fd}
+  .bl.right{box-shadow:0 0 0 4px var(--ok)!important}
+  .bl.wrong{box-shadow:0 0 0 4px var(--bad)!important;animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .miss{margin-top:6px;padding:7px 12px;border-radius:8px;border:2px dashed #94a3b8;background:#fff;cursor:pointer;font-weight:600;font-size:.88em;color:#334155}
+  .miss:hover{border-color:#3b82f6}
+  .miss.right{border:2px solid var(--ok);background:#dcfce7}
+  .miss.wrong{border:2px solid var(--bad);background:#fee2e2;animation:shake .35s}
+  .fb{min-height:1.4em;font-size:.92em;margin:6px 0;font-weight:600}
+  .fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+  .hint{background:#eff6ff;border-left:4px solid #3b82f6;padding:6px 12px;border-radius:6px;font-size:.92em;margin:6px 0}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{text-align:left;padding:10px 14px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:.95em;font-family:inherit;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:#3b82f6;background:#f8fbff}
+  .opt.right{border-color:var(--ok);background:#dcfce7}
+  .opt.wrong{border-color:var(--bad);background:#fee2e2}
+  .opt:disabled{cursor:default}
+  .why{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 14px;margin-top:10px}
+  .hidden{display:none}
+
+  /* challenges */
+  .ch{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .ch.done{background:#f0fdf4;border-color:#86efac}
+  .stars{color:#f59e0b;font-weight:800;margin-right:6px}
+  details{margin:8px 0}
+  summary{cursor:pointer;font-weight:700;color:#1d4ed8}
+  .donebtn{margin-top:8px;padding:6px 12px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-family:inherit;font-size:.88em}
+  .ch.done .donebtn{border-color:var(--ok);background:var(--ok);color:#fff}
+
+  /* checklist */
+  .rate{display:flex;gap:4px}
+  .rate button{font-size:1.2em;padding:2px 6px;border-radius:8px;border:2px solid transparent;background:#f1f5f9;cursor:pointer;opacity:.45}
+  .rate button.on{opacity:1;border-color:#3b82f6;background:#eff6ff}
+  textarea{width:100%;min-height:60px;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font-family:inherit;font-size:.95em}
+  .result{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+  .result div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+  .result b{display:block;font-size:1.6em;color:var(--navy)}
+  footer{text-align:center;color:var(--muted);font-size:.85em;padding:20px}
+
+  @media print{
+    nav,.tools,.miss,.donebtn{display:none}
+    section{box-shadow:none;break-inside:auto}
+    details{display:block} details>*{display:block}
+    .hidden{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧩 Ôn tập concept · Scoolcode Blox</h1>
+  <div class="sub">Khóa 221 · Nửa đầu học kỳ · 5 concept · 20 lỗi sai để bạn "bắt bọ"</div>
+  <div class="tools">
+    <button id="bigBtn">🔍 Chữ to hơn</button>
+    <button id="printBtn">🖨️ In / lưu PDF</button>
+    <button id="resetBtn">↺ Làm lại từ đầu</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#s0">Bắt đầu</a>
+  <a href="#s1">1 · Tọa độ</a>
+  <a href="#s2">2 · Biến</a>
+  <a href="#s3">3 · Signal</a>
+  <a href="#s4">4 · Clone</a>
+  <a href="#s5">5 · List</a>
+  <a href="#s6">Dự án</a>
+  <a href="#s7">Tự chấm</a>
+  <span class="prog">🐞 <span id="progTxt">0/20</span> lỗi đã sửa <span class="bar"><i id="progBar"></i></span></span>
+</nav>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2>👋 Bắt đầu</h2>
+  <p class="lead">Chào bạn! Trong nửa đầu học kỳ, bạn đã học <b>5 concept</b> (khái niệm lập trình). Bài ôn này giúp bạn nhớ lại từng concept, rồi luyện mắt <b>nhìn ra lỗi sai</b> trong code — kỹ năng mà lập trình viên nào cũng cần.</p>
+
+  <table>
+    <tr><th>#</th><th>Concept</th><th>Nói ngắn gọn</th></tr>
+    <tr><td>1</td><td><b>Coordinate system</b> (hệ tọa độ)</td><td>Mỗi chỗ trên màn hình có một "địa chỉ" gồm 2 con số.</td></tr>
+    <tr><td>2</td><td><b>Variable</b> (biến)</td><td>Một chiếc hộp có tên, dùng để nhớ một con số hoặc một chữ.</td></tr>
+    <tr><td>3</td><td><b>Signal</b> (tín hiệu)</td><td>Cách các nhân vật "nhắn tin" cho nhau.</td></tr>
+    <tr><td>4</td><td><b>Clone</b> (bản sao) &amp; <b>local variable</b> (biến riêng)</td><td>Một nhân vật biến thành nhiều bản sao, mỗi bản sao có đồ dùng riêng.</td></tr>
+    <tr><td>5</td><td><b>List</b> (danh sách)</td><td>Một chiếc tủ nhiều ngăn, nhớ được nhiều thứ cùng lúc.</td></tr>
+  </table>
+
+  <h3>Màu của khối lệnh</h3>
+  <p>Các khối trong bài này có <b>cùng màu với Scoolcode</b>. Nhìn màu là biết khối nằm ở nhóm nào:</p>
+  <div class="legend">
+    <span class="bl ev">Events · Sự kiện</span>
+    <span class="bl mo">Motion · Chuyển động</span>
+    <span class="bl lo">Looks · Hiển thị</span>
+    <span class="bl ct">Control · Điều khiển</span>
+    <span class="bl se">Sensing · Cảm biến</span>
+    <span class="bl va">Variables &amp; Lists · Biến, danh sách</span>
+    <span class="bl pe">Pen · Bút vẽ</span>
+  </div>
+  <p>Trong khối: <span class="bl mo" style="display:inline-block">ô <span class="rd">trắng</span></span> là chỗ <b>gõ số hoặc chữ</b> · <span class="bl ev" style="display:inline-block">ô <span class="dd">có mũi tên</span></span> là chỗ <b>chọn từ danh sách</b> (tên biến, tên signal, phím…) · <span class="bl ct" style="display:inline-block">khối nhỏ <span class="rp va">score</span></span> là <b>giá trị của biến</b>.</p>
+
+  <h3>Cách học</h3>
+  <ol>
+    <li>Đọc phần <b>📖 Hiểu concept</b>.</li>
+    <li>Làm phần <b>🐞 Nhìn lỗi sai</b>: mỗi lỗi có 2 bước.
+      <ul>
+        <li><b>Bước 1:</b> bấm vào khối bị sai. Nếu code <b>thiếu</b> một khối, bấm nút "Thiếu một khối".</li>
+        <li><b>Bước 2:</b> chọn cách sửa đúng.</li>
+      </ul>
+      Đúng ngay lần đầu cả hai bước, bạn được ⭐.</li>
+    <li>Chọn <b>🚀 Thử thách</b> theo sức mình (★ dễ · ★★ vừa · ★★★ khó). Làm trên Scoolcode, xong thì bấm "Mình đã làm xong".</li>
+  </ol>
+
+  <h3>Tự chấm trước khi ôn</h3>
+  <p>Đánh dấu mỗi dòng: 😀 mình chắc chắn · 🙂 mình hơi nhớ · 🤔 mình chưa chắc. Bạn sẽ chấm lại cột "Sau" ở cuối bài.</p>
+  <table id="checkTable">
+    <tr><th>Mình biết…</th><th>Trước</th><th>Sau</th></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2>1 · Coordinate system — Hệ tọa độ</h2>
+
+  <h3>📖 Hiểu concept</h3>
+  <p class="q">Coordinate system là gì?</p>
+  <p>Hãy tưởng tượng <b>stage</b> (sân khấu — màn hình nơi nhân vật xuất hiện) là một tấm bản đồ. Mỗi chỗ trên bản đồ có một <b>địa chỉ</b> gồm 2 con số, viết là <b>(x, y)</b>:</p>
+  <ul>
+    <li><b>x</b> cho biết chỗ đó ở <b>bên trái hay bên phải</b>.</li>
+    <li><b>y</b> cho biết chỗ đó ở <b>bên trên hay bên dưới</b>.</li>
+  </ul>
+  <p>Chính giữa stage là địa chỉ <b>(0, 0)</b>, gọi là <b>origin</b> (gốc tọa độ). Mọi địa chỉ khác đều tính từ điểm này.</p>
+
+  <p class="q">Đọc địa chỉ như thế nào?</p>
+  <ul>
+    <li>x <b>dương</b> (lớn hơn 0) → bên <b>phải</b>. x <b>âm</b> (có dấu trừ) → bên <b>trái</b>.</li>
+    <li>y <b>dương</b> → phía <b>trên</b>. y <b>âm</b> → phía <b>dưới</b>.</li>
+  </ul>
+  <table>
+    <tr><th>Địa chỉ</th><th>Nằm ở đâu</th></tr>
+    <tr><td>(100, 100)</td><td>Trên, bên phải</td></tr>
+    <tr><td>(−100, 100)</td><td>Trên, bên trái</td></tr>
+    <tr><td>(−100, −100)</td><td>Dưới, bên trái</td></tr>
+    <tr><td>(100, −100)</td><td>Dưới, bên phải</td></tr>
+  </table>
+  <p>Stage rộng 640 và cao 360. Vì (0, 0) nằm ở giữa nên <b>x</b> đi từ <b>−320</b> (mép trái) đến <b>320</b> (mép phải), còn <b>y</b> đi từ <b>−180</b> (mép dưới) đến <b>180</b> (mép trên).</p>
+
+  <p class="q">Dùng để làm gì?</p>
+  <ul>
+    <li>Đặt nhân vật đúng chỗ mình muốn.</li>
+    <li>Di chuyển nhân vật từng bước đều nhau, ví dụ đi từng ô trong cờ ca-rô.</li>
+    <li>Biết khi nào nhân vật sắp chạm mép để chặn lại.</li>
+    <li>Vẽ hình bằng <b>pen</b> (cây bút): khi hạ bút, nhân vật đi tới đâu thì để lại nét vẽ tới đó.</li>
+  </ul>
+
+  <p class="q"><code>go to</code> và <code>change</code> khác nhau thế nào?</p>
+  <ul>
+    <li><code>go to x: ( ) y: ( )</code> là <b>nhảy thẳng tới</b> một địa chỉ — như đi thẳng tới nhà số 10.</li>
+    <li><code>change x by ( )</code> và <code>change y by ( )</code> là <b>bước thêm</b> một đoạn tính từ chỗ đang đứng — như đi thêm 2 nhà nữa.</li>
+  </ul>
+
+  <p class="q">Giữ nhân vật trong stage</p>
+  <p>Trước khi bước, hãy hỏi: "Còn chỗ để bước không?". Nếu còn thì mới bước.</p>
+  <div class="blk" data-k="ex_edge"></div>
+
+  <p class="q">Đi xuyên mép</p>
+  <p>Nếu hết chỗ, cho nhân vật hiện ra ở mép bên kia — giống trò rắn săn mồi. Ta dùng <code>if … else</code> (nếu… còn không thì…).</p>
+  <div class="blk" data-k="ex_wrap"></div>
+  <div class="idea">💡 Vì sao là <b>−600</b> mà không phải −640? Mỗi ô rộng 40, nhân vật đứng ở giữa ô nên phải cách mép 20. Các ô vì thế nằm từ x = −300 đến x = 300. Từ 300 về −300 là lùi 600.</div>
+
+  <h4>Khối lệnh cần nhớ</h4>
+  <table>
+    <tr><th>Khối</th><th>Ý nghĩa</th></tr>
+    <tr><td><code>go to x: ( ) y: ( )</code></td><td>Nhảy tới địa chỉ (x, y)</td></tr>
+    <tr><td><code>change x by ( )</code></td><td>Bước sang phải (số dương) hoặc sang trái (số âm)</td></tr>
+    <tr><td><code>change y by ( )</code></td><td>Bước lên (số dương) hoặc xuống (số âm)</td></tr>
+    <tr><td><code>x position</code>, <code>y position</code></td><td>Cho biết nhân vật đang ở x bao nhiêu, y bao nhiêu</td></tr>
+    <tr><td><code>pen down</code>, <code>pen up</code></td><td>Hạ bút để vẽ, nhấc bút để thôi vẽ</td></tr>
+  </table>
+
+  <h3>🐞 Nhìn lỗi sai</h3>
+  <div id="err1"></div>
+
+  <h3>🚀 Thử thách</h3>
+  <div class="ch" data-ch="1a"><span class="stars">★</span>Viết code cho cả <b>4 phím mũi tên</b>. Mỗi lần bấm, nhân vật đi 1 ô (40). Nhân vật không được ra khỏi stage.
+    <details><summary>Xem gợi ý</summary>Mỗi phím dùng một <code>if</code>. Giới hạn các ô: trái nhất x = −300, phải nhất x = 300, cao nhất y = 160, thấp nhất y = −160.</details>
+  </div>
+  <div class="ch" data-ch="1b"><span class="stars">★★</span>Cho nhân vật <b>đi xuyên cả 4 mép</b>: ra mép phải thì hiện ở mép trái, ra mép trên thì hiện ở mép dưới, và ngược lại.
+    <details><summary>Xem gợi ý</summary>Đổi mỗi <code>if</code> thành <code>if … else</code>. Chiều ngang dùng <code>change x by (-600)</code> hoặc <code>(600)</code>. Chiều dọc dùng <code>change y by (-320)</code> hoặc <code>(320)</code>.</details>
+  </div>
+  <div class="ch" data-ch="1c"><span class="stars">★★★</span>Dùng <b>pen</b> vẽ các <b>đường dọc</b> cách nhau 40, phủ kín stage. Xong rồi thì thử thêm đường ngang để thành lưới ô vuông.
+    <details><summary>Xem gợi ý</summary>Bắt đầu ở góc dưới bên trái. Vòng lặp chạy 16 lần vì 640 ÷ 40 = 16.<div class="blk" data-k="ch_grid"></div></details>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2>2 · Variable — Biến</h2>
+
+  <h3>📖 Hiểu concept</h3>
+  <p class="q">Variable là gì?</p>
+  <p>Variable là một <b>chiếc hộp có dán tên</b>. Trong hộp chứa <b>một</b> thứ: một con số (điểm, thời gian) hoặc một chữ (tên người chơi). Thứ bên trong <b>có thể thay đổi</b> khi chương trình chạy, vì vậy gọi là "biến".</p>
+
+  <p class="q">Dùng để làm gì?</p>
+  <p>Máy tính không tự nhớ được gì. Muốn nhớ <b>điểm</b>, <b>thời gian còn lại</b>, <b>số nước đã đi</b> hay <b>đang ở level mấy</b>, ta cần biến.</p>
+
+  <p class="q">Hai việc với chiếc hộp</p>
+  <ul>
+    <li><b>Bỏ đồ vào:</b>
+      <ul>
+        <li><code>set [score] to (0)</code> — đổ hết đồ cũ ra, rồi bỏ số 0 vào.</li>
+        <li><code>change [score] by (1)</code> — <b>thêm</b> 1 vào số đang có. Muốn <b>bớt</b> thì dùng số âm: <code>change [score] by (-1)</code>.</li>
+      </ul>
+    </li>
+    <li><b>Xem trong hộp có gì:</b> dùng khối tròn mang tên biến, ví dụ <code>(score)</code>.</li>
+  </ul>
+
+  <div class="idea">💡 <b>Luôn bắt đầu bằng <code>set</code>.</b> Mỗi khi chương trình bắt đầu (<code>when started</code>), hãy đặt giá trị cho biến. Nếu quên, chiếc hộp vẫn giữ con số của lần chơi trước.</div>
+
+  <p class="q">Đếm ngược bằng biến</p>
+  <div class="blk" data-k="ex_count"></div>
+
+  <p class="q">Biến <code>true</code> / <code>false</code> (Boolean)</p>
+  <p>Có loại biến chỉ chứa <b>một trong hai</b> giá trị: <code>true</code> (đúng, bật) hoặc <code>false</code> (sai, tắt) — giống <b>công tắc đèn</b>. Ta gọi nó là <b>flag</b> (đèn hiệu). Ví dụ:</p>
+  <ul>
+    <li><code>playing = true</code>: trò chơi đang chạy.</li>
+    <li><code>motion = false</code>: nhân vật bị khóa, không được đi.</li>
+  </ul>
+
+  <p class="q">Biến và câu hỏi điều kiện</p>
+  <ul>
+    <li><code>if &lt; (score) &gt; 10 &gt; then</code> — <b>nếu</b> điểm lớn hơn 10 thì làm…</li>
+    <li><code>wait until &lt; (time) = 0 &gt;</code> — <b>đứng chờ</b> cho tới khi hết giờ.</li>
+    <li><code>repeat until &lt; (time) = 0 &gt;</code> — <b>lặp lại</b> cho tới khi hết giờ.</li>
+    <li><code>and</code> (và): cả hai điều kiện phải đúng · <code>or</code> (hoặc): chỉ cần một điều kiện đúng.</li>
+  </ul>
+
+  <p class="q">Global variable (biến chung)</p>
+  <p>Biến tạo trên <b>Stage</b> là biến chung. <b>Mọi nhân vật</b> đều nhìn thấy và sửa được — giống <b>bảng điểm treo trên tường lớp học</b>. (Biến riêng sẽ học ở concept 4.)</p>
+
+  <h4>Khối lệnh cần nhớ</h4>
+  <table>
+    <tr><th>Khối</th><th>Ý nghĩa</th></tr>
+    <tr><td><code>set [ ] to ( )</code></td><td>Đặt giá trị mới cho biến</td></tr>
+    <tr><td><code>change [ ] by ( )</code></td><td>Cộng thêm (hoặc bớt đi, nếu là số âm)</td></tr>
+    <tr><td><code>wait until &lt; &gt;</code></td><td>Chờ tới khi điều kiện đúng</td></tr>
+    <tr><td><code>repeat until &lt; &gt;</code></td><td>Lặp tới khi điều kiện đúng</td></tr>
+    <tr><td><code>and</code>, <code>or</code>, <code>not</code></td><td>Và, hoặc, không phải</td></tr>
+  </table>
+
+  <h3>🐞 Nhìn lỗi sai</h3>
+  <div id="err2"></div>
+
+  <h3>🚀 Thử thách</h3>
+  <div class="ch" data-ch="2a"><span class="stars">★</span>Tạo biến <code>lives</code> (số mạng) bắt đầu bằng 3. Mỗi lần nhân vật chạm quả bom, <code>lives</code> giảm 1. Khi <code>lives = 0</code>, nhân vật nói "Game over!".
+    <details><summary>Xem gợi ý</summary>Trong <code>forever</code>, dùng <code>if &lt; touching [Bomb] &gt;</code> thì <code>change [lives] by (-1)</code>, rồi <code>wait (1) seconds</code> để không bị trừ nhiều lần một lúc. Một khối <code>when started</code> khác chạy <code>wait until &lt; (lives) = 0 &gt;</code> rồi <code>say</code>.</details>
+  </div>
+  <div class="ch" data-ch="2b"><span class="stars">★★</span>Tạo đèn hiệu <code>paused</code>. Bấm phím <b>P</b> thì <code>paused</code> đổi qua lại giữa <code>true</code> và <code>false</code>. Nhân vật chỉ được đi khi <code>paused = false</code>.
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="ch_pause"></div></details>
+  </div>
+  <div class="ch" data-ch="2c"><span class="stars">★★★</span>Làm nhân vật đổi costume (trang phục) <b>chậm dần</b>: biến <code>speed</code> bắt đầu bằng 0.1; mỗi lần đổi costume, chờ <code>speed</code> giây rồi tăng <code>speed</code> thêm 0.02; khi <code>speed</code> lớn hơn 0.5 thì dừng.
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="ch_speed"></div></details>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2>3 · Signal — Tín hiệu</h2>
+
+  <h3>📖 Hiểu concept</h3>
+  <p class="q">Signal là gì?</p>
+  <p>Signal giống <b>loa phát thanh của trường</b>. Khi loa đọc "Mời lớp 5A xuống sân!", cả trường đều nghe thấy, nhưng <b>chỉ lớp 5A đứng dậy</b>. Các lớp khác vẫn ngồi học.</p>
+  <ul>
+    <li><code>broadcast [tên signal]</code> là <b>phát loa</b>.</li>
+    <li><code>when I receive [tên signal]</code> là "<b>Nếu nghe gọi tên này thì mình làm…</b>".</li>
+  </ul>
+
+  <p class="q">Dùng để làm gì?</p>
+  <p>Mỗi nhân vật chỉ biết code của chính mình, không biết nhân vật khác đang làm gì. Signal giúp các nhân vật <b>phối hợp</b>: A làm xong thì báo cho B, rồi B mới bắt đầu.</p>
+  <div class="blk" data-k="ex_signal"></div>
+
+  <p class="q">Bốn điều cần nhớ</p>
+  <ol>
+    <li><b>Tên phải giống hệt nhau</b> ở chỗ gửi và chỗ nhận. <code>choose_1</code> và <code>choose1</code> là hai signal khác nhau.</li>
+    <li><b>Một người gửi, nhiều người nhận.</b> Ai có <code>when I receive</code> đúng tên đều chạy <b>cùng một lúc</b>.</li>
+    <li><b>Người gửi không cần biết ai nhận.</b> Muốn thêm nhân vật phản ứng, chỉ cần thêm <code>when I receive</code> cho nhân vật đó.</li>
+    <li><b>Stage và clone</b> cũng gửi và nhận signal được.</li>
+  </ol>
+
+  <p class="q">Chạy tiếp sức</p>
+  <p>Nhiều signal có thể nối thành chuỗi, giống chạy tiếp sức: chạy xong phần mình thì <b>trao gậy</b> cho bạn tiếp theo. Trong trò phản xạ con vật:</p>
+  <p><code>roll_1</code> → <code>choose_1</code> → <code>roll_2</code> → <code>choose_2</code> → <code>roll_3</code> → <code>choose_3</code> → <code>evaluation</code></p>
+  <p>Nhờ vậy, cặp con vật thứ hai chỉ bắt đầu khi cặp thứ nhất đã xong.</p>
+
+  <p class="q">Signal báo "trò chơi đang ở đâu"</p>
+  <ul>
+    <li><code>nextLevel</code>: sang màn mới · <code>levelOver</code>: dọn dẹp màn cũ</li>
+    <li><code>gameOver</code>: kết thúc · <code>win</code> / <code>lose</code>: thắng hoặc thua</li>
+  </ul>
+  <p>Chỉ cần phát loa <b>một lần</b>, mỗi nhân vật tự biết việc của mình.</p>
+
+  <h4>Khối lệnh cần nhớ</h4>
+  <table>
+    <tr><th>Khối</th><th>Ý nghĩa</th></tr>
+    <tr><td><code>broadcast [ ]</code></td><td>Phát signal cho cả stage</td></tr>
+    <tr><td><code>when I receive [ ]</code></td><td>Khi nghe signal này thì chạy code bên dưới</td></tr>
+  </table>
+
+  <h3>🐞 Nhìn lỗi sai</h3>
+  <div id="err3"></div>
+
+  <h3>🚀 Thử thách</h3>
+  <div class="ch" data-ch="3a"><span class="stars">★</span>Làm một đoạn hội thoại: bấm vào nhân vật A thì A gửi <code>hello</code>. B nhận <code>hello</code>, nói "Chào bạn!" rồi gửi <code>reply</code>. A nhận <code>reply</code> và nói "Mình đi chơi nhé!".
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="ch_talk"></div></details>
+  </div>
+  <div class="ch" data-ch="3b"><span class="stars">★★</span>Thêm nhân vật C. C cũng nghe <code>hello</code> và <b>vẫy tay</b> (đổi costume vài lần) <b>cùng lúc</b> với B.
+    <details><summary>Xem gợi ý</summary>Chỉ cần thêm code cho C — không phải sửa code của A.<div class="blk" data-k="ch_wave"></div></details>
+  </div>
+  <div class="ch" data-ch="3c"><span class="stars">★★★</span>Làm màn hình kết thúc: nhân vật <code>GameEnd</code> ẩn khi bắt đầu; nghe <code>win</code> thì hiện costume <i>Winner</i>, nghe <code>lose</code> thì hiện costume <i>Game Over</i>. Nhớ dùng đèn hiệu <code>playing</code> để không bị lỗi 3.4.
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="ch_end"></div></details>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2>4 · Clone &amp; local variable — Bản sao và biến riêng</h2>
+
+  <h3>📖 Hiểu concept</h3>
+  <p class="q">Clone là gì?</p>
+  <p>Clone là <b>bản sao</b> của một nhân vật — giống dùng <b>máy photocopy</b>. Từ một quả bóng, bạn tạo ra 10, 50, hay 100 quả. Các bản sao có <b>cùng code</b> với bản gốc, nhưng mỗi bản sao <b>sống riêng</b>: vị trí riêng, hướng đi riêng, màu riêng, kích thước riêng.</p>
+
+  <p class="q">Dùng để làm gì?</p>
+  <p>Muốn có 100 quả bóng, bạn <b>không cần</b> tạo 100 nhân vật và viết code 100 lần. Chỉ cần <b>một</b> nhân vật tạo clone. Sửa code một lần là mọi clone đều thay đổi theo.</p>
+
+  <p class="q">Cuộc đời của một clone</p>
+  <ol>
+    <li><b>Bản gốc</b> thường <code>hide</code> (ẩn đi). Nó giống một <b>nhà máy</b>, chỉ lo tạo clone bằng <code>create clone of myself</code>.</li>
+    <li>Vừa được tạo, clone chạy code dưới khối <b><code>when I start as a clone</code></b>.</li>
+    <li>Clone <code>show</code> (hiện ra), rồi di chuyển, ghi điểm…</li>
+    <li>Clone biến mất khi gặp <b><code>delete this clone</code></b> hoặc khi chương trình dừng.</li>
+  </ol>
+  <div class="blk" data-k="ex_clone"></div>
+
+  <p class="q">Ba điều cần cẩn thận</p>
+  <div class="warn">
+    <p><b>① Clone không chạy <code>when started</code>.</b> Code nào muốn clone làm thì đặt dưới <code>when I start as a clone</code>.</p>
+    <p><b>② Clone cũng nghe phím bấm và signal.</b> Nếu đặt <code>create clone of myself</code> dưới <code>when [space] key pressed</code>, mỗi lần bấm space thì <b>bản gốc và mọi clone đều tạo thêm clone</b> — số clone tăng gấp đôi. Cách đúng là cho <b>bản gốc</b> canh phím trong <code>when started</code>:</p>
+    <div class="blk" data-k="ex_space"></div>
+    <p><b>③ Làm xong mọi việc rồi mới xóa.</b> Sau <code>delete this clone</code>, clone không làm thêm được gì nữa. Lệnh cộng điểm phải đứng <b>trước</b> lệnh xóa.</p>
+  </div>
+
+  <p class="q">Local variable là gì?</p>
+  <p>Hãy nghĩ tới lớp học:</p>
+  <ul>
+    <li><b>Global variable</b> (biến chung, tạo trên Stage) giống <b>bảng điểm trên tường</b>: cả lớp nhìn chung một bảng, ai cũng sửa được.</li>
+    <li><b>Local variable</b> (biến riêng, tạo trong code của một nhân vật) giống <b>cuốn vở riêng</b> của mỗi bạn: bạn A viết vào vở của A thì vở của B không thay đổi.</li>
+  </ul>
+  <p>Điều đặc biệt: <b>mỗi clone có một cuốn vở riêng</b>. Nếu nhân vật Ball có biến riêng <code>point</code>, thì clone thứ nhất có <code>point</code> của nó, clone thứ hai có <code>point</code> của nó. Đổi <code>point</code> của clone này không làm thay đổi clone kia.</p>
+  <table>
+    <tr><th></th><th>Global variable (biến chung)</th><th>Local variable (biến riêng)</th></tr>
+    <tr><td><b>Tạo ở đâu</b></td><td>Trên <b>Stage</b></td><td>Trong code của <b>một nhân vật</b></td></tr>
+    <tr><td><b>Ai nhìn thấy</b></td><td>Mọi nhân vật</td><td>Chỉ nhân vật đó</td></tr>
+    <tr><td><b>Với clone</b></td><td>Mọi clone <b>dùng chung một</b> biến</td><td><b>Mỗi clone có một</b> biến riêng</td></tr>
+    <tr><td><b>Ví dụ</b></td><td>Tổng điểm, thời gian, level</td><td>Điểm của từng quả bóng, giá của từng món, thời gian sống của từng clone</td></tr>
+  </table>
+  <ul>
+    <li><b>Stage không tạo được biến riêng.</b></li>
+    <li>Còn một loại biến riêng nữa: chỉ dùng được bên trong <b>một khối sự kiện</b> nơi nó được tạo ra.</li>
+  </ul>
+
+  <h4>Khối lệnh cần nhớ</h4>
+  <table>
+    <tr><th>Khối</th><th>Ý nghĩa</th></tr>
+    <tr><td><code>create clone of myself</code></td><td>Tạo một bản sao</td></tr>
+    <tr><td><code>when I start as a clone</code></td><td>Code clone chạy khi vừa được tạo</td></tr>
+    <tr><td><code>delete this clone</code></td><td>Xóa bản sao này</td></tr>
+    <tr><td>Khối tạo biến riêng (trong code nhân vật)</td><td>Tạo local variable</td></tr>
+  </table>
+
+  <h3>🐞 Nhìn lỗi sai</h3>
+  <div id="err4"></div>
+
+  <h3>🚀 Thử thách</h3>
+  <div class="ch" data-ch="4a"><span class="stars">★</span><b>Mưa sao:</b> bản gốc ẩn đi và tạo 20 clone. Mỗi clone hiện ra ở một chỗ ngẫu nhiên trên mép trên, rồi rơi dần xuống. Chạm mép dưới thì clone tự xóa.
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="ch_rain"></div></details>
+  </div>
+  <div class="ch" data-ch="4b"><span class="stars">★★</span>Cho mỗi ngôi sao một <b>biến riêng</b> <code>point</code> (ngẫu nhiên từ 1 đến 3). Khi chuột chạm vào sao, cộng <code>point</code> vào <b>biến chung</b> <code>score</code>, rồi xóa sao.
+    <details><summary>Xem gợi ý</summary>Tạo <code>point</code> trong code của nhân vật Star, không tạo trên Stage. Trong vòng rơi, thêm đoạn dưới đây. Nhớ cộng điểm trước rồi mới xóa.<div class="blk" data-k="ch_point"></div></details>
+  </div>
+  <div class="ch" data-ch="4c"><span class="stars">★★★</span>Thêm <b>thời gian sống</b> cho mỗi sao: biến riêng <code>time</code> (ngẫu nhiên 5–15), mỗi giây giảm 1. Khi <code>time</code> về 0 mà sao chưa bị bắt, sao tự xóa và người chơi <b>bị trừ</b> <code>point</code> điểm.
+    <details><summary>Xem gợi ý</summary>Thêm một khối <code>when I start as a clone</code> thứ hai:<div class="blk" data-k="ch_life"></div></details>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2>5 · List — Danh sách</h2>
+
+  <h3>📖 Hiểu concept</h3>
+  <p class="q">List là gì?</p>
+  <p>Một biến giống <b>một chiếc hộp</b> — chỉ chứa được <b>một</b> thứ. Một list giống <b>một chiếc tủ có nhiều ngăn</b>, mỗi ngăn được đánh số 1, 2, 3… Bạn cũng có thể nghĩ tới <b>tờ danh sách đi chợ</b> của Bà: dòng 1 là táo, dòng 2 là cam, dòng 3 là sữa.</p>
+  <ul>
+    <li>Mỗi thứ trong list gọi là một <b>item</b> (phần tử).</li>
+    <li>Số thứ tự của ngăn gọi là <b>index</b> (vị trí).</li>
+  </ul>
+  <table style="max-width:360px">
+    <tr><th>Index</th><td>1</td><td>2</td><td>3</td></tr>
+    <tr><th>Item</th><td>táo</td><td>cam</td><td>sữa</td></tr>
+  </table>
+
+  <p class="q">Dùng để làm gì?</p>
+  <p>Nếu Bà cần mua 10 món mà mỗi món dùng một biến, bạn phải tạo 10 biến. Với list, chỉ cần <b>một</b> list cho cả 10 món. List còn <b>dài ra hoặc ngắn lại</b> tùy ý, và bạn có thể dùng vòng lặp để đi qua từng ngăn.</p>
+
+  <p class="q">Tạo list</p>
+  <p>Trước khi dùng, phải cho biến <b>trở thành list rỗng</b> — giống <b>mua một chiếc tủ trống</b>:</p>
+  <div class="blk" data-k="ex_empty"></div>
+  <p>Nếu quên bước này, biến vẫn chỉ là chiếc hộp thường, chưa phải chiếc tủ.</p>
+
+  <p class="q">Những việc làm được với list (ví dụ với list <code>[táo, cam]</code>)</p>
+  <table>
+    <tr><th>Việc</th><th>Khối</th><th>Kết quả</th></tr>
+    <tr><td><b>Thêm vào cuối</b></td><td><code>add [nho] to [list]</code></td><td>[táo, cam, nho]</td></tr>
+    <tr><td><b>Chèn vào giữa</b> (các món phía sau lùi xuống 1 ngăn)</td><td><code>insert [chuối] at (1) of [list]</code></td><td>[chuối, táo, cam]</td></tr>
+    <tr><td><b>Thay món</b> ở một ngăn</td><td><code>replace item (2) of [list] with [lê]</code></td><td>[táo, lê]</td></tr>
+    <tr><td><b>Lấy món</b> ở một ngăn</td><td><code>item (1) of [list]</code></td><td>táo</td></tr>
+    <tr><td><b>Hỏi có món này không</b></td><td><code>[list] contains [cam]</code></td><td>true (có)</td></tr>
+    <tr><td><b>Đếm số món</b></td><td><code>length of [list]</code></td><td>2</td></tr>
+  </table>
+  <div class="idea">💡 Một món có thể xuất hiện <b>nhiều lần</b> trong list. <code>contains</code> chỉ trả lời <b>có</b> hoặc <b>không</b> — nó không cho biết món đó xuất hiện mấy lần.</div>
+
+  <p class="q">Đi qua từng ngăn</p>
+  <p>Muốn Bà đọc lần lượt từng món, ta dùng biến <code>index</code> làm "<b>ngón tay chỉ</b>" vào từng ngăn: bắt đầu chỉ ngăn 1, đọc xong thì chuyển sang ngăn tiếp theo.</p>
+  <div class="blk" data-k="ex_trav"></div>
+
+  <h3>🐞 Nhìn lỗi sai</h3>
+  <div id="err5"></div>
+
+  <h3>🚀 Thử thách</h3>
+  <div class="ch" data-ch="5a"><span class="stars">★</span><b>Danh sách không trùng món:</b> Bà hỏi liên tục cho tới khi nhập "end". Món <b>đã có</b> trong list thì Bà nói "Có rồi!"; món <b>chưa có</b> thì thêm vào list.
+    <details><summary>Xem gợi ý</summary>Sửa code của lỗi 5.1. Trong vòng lặp, thay lệnh <code>add</code> bằng:<div class="blk" data-k="ch_nodup"></div></details>
+  </div>
+  <div class="ch" data-ch="5b"><span class="stars">★★</span>Khi người chơi gõ "end", Bà <b>đọc lại cả danh sách</b>, rồi nói "Tổng cộng ( ) món".
+    <details><summary>Xem gợi ý</summary>Dùng đoạn code "đi qua từng ngăn" ở phần Hiểu concept, rồi thêm:<div class="blk" data-k="ch_total"></div></details>
+  </div>
+  <div class="ch" data-ch="5c"><span class="stars">★★★</span>List <code>scores</code> chứa điểm của 5 lần chơi. Tìm <b>điểm cao nhất</b>.
+    <details><summary>Xem gợi ý</summary>Dùng biến <code>best</code> để nhớ điểm cao nhất tới lúc này. Ban đầu <code>best</code> = item 1. Đi qua các ngăn còn lại, gặp số nào lớn hơn <code>best</code> thì đổi <code>best</code> thành số đó.<div class="blk" data-k="ch_best"></div></details>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2>🧺 Dự án tổng hợp: "Giỏ trái cây của Bà"</h2>
+  <p class="lead"><b>Câu chuyện:</b> Bà nhờ bạn đi hái trái cây. Trái cây rơi từ trên cây xuống, bạn điều khiển <b>chiếc giỏ</b> để hứng. Mỗi quả hứng được sẽ được ghi vào giỏ. Sau 30 giây, Bà xem giỏ đã có đủ <b>táo, chuối và cam</b> chưa.</p>
+  <p>Dự án này dùng <b>cả 5 concept</b> bạn vừa ôn.</p>
+
+  <h3>Chuẩn bị</h3>
+  <ul>
+    <li><b>Nhân vật:</b> Basket (giỏ), Fruit (4–5 costume trái cây, ví dụ Apple, Banana, Orange…), Grandma (Bà).</li>
+    <li><b>Biến chung (tạo trên Stage):</b> <code>score</code> (điểm), <code>time</code> (thời gian), <code>playing</code> (đèn hiệu: còn đang chơi không).</li>
+    <li><b>List (tạo trên Stage):</b> <code>basket</code> — các quả đã hứng.</li>
+    <li><b>Biến riêng (tạo trong Fruit):</b> <code>point</code> — điểm của từng quả.</li>
+  </ul>
+
+  <div class="ch" data-ch="p1"><b>Bước 1. Chiếc giỏ</b> <span class="badge">Coordinate</span><br>Giỏ đứng ở đáy stage. Bấm mũi tên trái hoặc phải thì giỏ đi ngang, nhưng không được ra khỏi stage.
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="pj1"></div>Phím trái làm tương tự, dùng <code>&gt; -280</code> và <code>-20</code>.</details>
+  </div>
+  <div class="ch" data-ch="p2"><b>Bước 2. Chuẩn bị trò chơi</b> <span class="badge">Variable</span> <span class="badge">List</span><br>Khi bắt đầu, Stage đặt lại điểm, thời gian, giỏ trống, và bật đèn hiệu.
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="pj2"></div></details>
+  </div>
+  <div class="ch" data-ch="p3"><b>Bước 3. Trái cây rơi</b> <span class="badge">Clone</span> <span class="badge">Local variable</span><br>Bản gốc Fruit ẩn đi; trong lúc còn đang chơi, cứ khoảng 1 giây nó tạo một clone. Mỗi clone chọn costume ngẫu nhiên, có <code>point</code> riêng (1–3), rồi rơi xuống. Chạm giỏ thì cộng điểm, ghi tên quả vào giỏ, rồi biến mất.
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="pj3"></div>Nhớ: cộng điểm và ghi vào giỏ <b>trước</b>, xóa clone <b>sau</b>.</details>
+  </div>
+  <div class="ch" data-ch="p4"><b>Bước 4. Hết giờ, Bà kiểm tra giỏ</b> <span class="badge">Signal</span> <span class="badge">List</span><br>Hết 30 giây, Stage tắt đèn hiệu <code>playing</code> và phát loa <code>gameOver</code>. Mọi quả đang rơi tự biến mất. Bà xem giỏ có đủ 3 món không.
+    <details><summary>Xem gợi ý</summary><div class="blk" data-k="pj4"></div>Tên món trong code của Bà phải <b>giống hệt tên costume</b> của Fruit.</details>
+  </div>
+
+  <h3>Muốn làm thêm? (tùy chọn)</h3>
+  <ul>
+    <li>Thêm "quả sâu": hứng phải thì <b>bị trừ điểm</b>.</li>
+    <li>Giỏ chỉ được di chuyển khi <code>playing = true</code>.</li>
+    <li>Bà <b>nói tên món còn thiếu</b>. Gợi ý: kiểm tra từng món bằng 3 khối <code>if</code> riêng.</li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2>🏁 Tự chấm sau khi ôn</h2>
+  <div class="result">
+    <div><b id="rErr">0/20</b>lỗi đã sửa</div>
+    <div><b id="rStar">0</b>⭐ sửa đúng ngay lần đầu</div>
+    <div><b id="rCh">0/19</b>thử thách &amp; bước dự án đã xong</div>
+  </div>
+  <ol>
+    <li>Quay lại <a href="#s0">bảng tự chấm</a> ở đầu bài và điền cột "<b>Sau</b>".</li>
+    <li>Trả lời 3 câu:
+      <p class="q">Concept nào mình thấy dễ nhất?</p><textarea data-t="t1"></textarea>
+      <p class="q">Lỗi sai nào mình suýt không nhìn ra?</p><textarea data-t="t2"></textarea>
+      <p class="q">Một câu mình muốn hỏi thầy cô ở buổi tới:</p><textarea data-t="t3"></textarea>
+    </li>
+    <li><b>Đoán trước bài sau:</b> bạn sẽ làm <b>Magic 8-ball</b> — quả cầu "tiên tri" trả lời ngẫu nhiên mọi câu hỏi. Các câu trả lời được cất trong một list. Làm sao để lấy <b>một câu ngẫu nhiên</b> trong list?
+      <textarea data-t="t4"></textarea>
+      <details><summary>Xem đáp án</summary>Kết hợp <code>item … of</code> với <code>pick random</code>:<div class="blk" data-k="ex_8ball"></div></details>
+    </li>
+  </ol>
+</section>
+
+</main>
+<footer>Logiscool Vietnam · Ôn tập khóa 221 (Scoolcode Blox) · Bài làm được lưu trên trình duyệt của máy này</footer>
+
+<script>
+/* ---------- code snippets ---------- */
+const EX = {
+ex_edge:[`when [right arrow] key pressed`,`if < (x position) < 300 > then`,`    change x by (40)`],
+ex_wrap:[`when [right arrow] key pressed`,`if < (x position) < 300 > then`,`    change x by (40)`,`else`,`    change x by (-600)`],
+ex_count:[`when started`,`set [time] to (10)`,`repeat until < (time) = 0 >`,`    wait (1) seconds`,`    change [time] by (-1)`,`say [Hết giờ!]`],
+ex_signal:[`# Adam`,`when this actor clicked`,`broadcast [gift-send]`,`# Hộp quà`,`when I receive [gift-send]`,`show`,`glide (1) secs to [Eszti]`,`broadcast [gift-receive]`,`# Eszti`,`when I receive [gift-receive]`,`say [Cảm ơn!] for (2) seconds`],
+ex_clone:[`# Bản gốc (nhà máy)`,`when started`,`hide`,`repeat (5)`,`    create clone of myself`,`# Mỗi clone`,`when I start as a clone`,`go to x: (pick random -300 to 300) y: (170)`,`show`],
+ex_space:[`when started`,`hide`,`forever`,`    if < key [space] pressed? > then`,`        create clone of myself`,`        wait (0.3) seconds`],
+ex_empty:[`set [shoppinglist] to (empty list)`],
+ex_trav:[`set [index] to (1)`,`repeat (length of [shoppinglist])`,`    say (item (index) of [shoppinglist]) for (1) seconds`,`    change [index] by (1)`],
+ex_8ball:[`say (item (pick random 1 to (length of [answers])) of [answers])`],
+ch_grid:[`go to x: (-320) y: (-180)`,`repeat (16)`,`    pen down`,`    change y by (360)`,`    pen up`,`    change y by (-360)`,`    change x by (40)`],
+ch_pause:[`when [p] key pressed`,`if < (paused) = true > then`,`    set [paused] to (false)`,`else`,`    set [paused] to (true)`],
+ch_speed:[`set [speed] to (0.1)`,`repeat until < (speed) > 0.5 >`,`    next costume`,`    wait (speed) seconds`,`    change [speed] by (0.02)`],
+ch_talk:[`# A`,`when this actor clicked`,`broadcast [hello]`,`when I receive [reply]`,`say [Mình đi chơi nhé!] for (2) seconds`,`# B`,`when I receive [hello]`,`say [Chào bạn!] for (2) seconds`,`broadcast [reply]`],
+ch_wave:[`# C`,`when I receive [hello]`,`repeat (4)`,`    next costume`,`    wait (0.2) seconds`],
+ch_end:[`# GameEnd`,`when started`,`hide`,`when I receive [win]`,`switch costume to [Winner]`,`show`,`when I receive [lose]`,`switch costume to [Game Over]`,`show`],
+ch_rain:[`# Bản gốc`,`when started`,`hide`,`repeat (20)`,`    create clone of myself`,`    wait (0.3) seconds`,`# Mỗi clone`,`when I start as a clone`,`go to x: (pick random -300 to 300) y: (170)`,`show`,`repeat until < (y position) < -170 >`,`    change y by (-5)`,`delete this clone`],
+ch_point:[`if < touching [mouse-pointer] > then`,`    change [score] by (point)`,`    delete this clone`],
+ch_life:[`when I start as a clone`,`set [time] to (pick random 5 to 15)`,`repeat until < (time) = 0 >`,`    wait (1) seconds`,`    change [time] by (-1)`,`change [score] by (0 - (point))`,`delete this clone`],
+ch_nodup:[`if < [shoppinglist] contains (answer) > then`,`    say [Có rồi!] for (1) seconds`,`else`,`    add (answer) to [shoppinglist]`],
+ch_total:[`say (join [Tổng cộng ] (join (length of [shoppinglist]) [ món]))`],
+ch_best:[`set [best] to (item (1) of [scores])`,`set [index] to (2)`,`repeat ((length of [scores]) - 1)`,`    if < (item (index) of [scores]) > (best) > then`,`        set [best] to (item (index) of [scores])`,`    change [index] by (1)`,`say (best)`],
+pj1:[`# Basket`,`when started`,`go to x: (0) y: (-150)`,`when [right arrow] key pressed`,`if < (x position) < 280 > then`,`    change x by (20)`],
+pj2:[`# Stage`,`when started`,`set [score] to (0)`,`set [time] to (30)`,`set [basket] to (empty list)`,`set [playing] to (true)`],
+pj3:[`# Fruit – bản gốc`,`when started`,`hide`,`wait until < (playing) = true >`,`repeat until < (playing) = false >`,`    create clone of myself`,`    wait (1) seconds`,`# Fruit – mỗi clone`,`when I start as a clone`,`switch costume to (pick random 1 to 5)`,`set [point] to (pick random 1 to 3)`,`go to x: (pick random -280 to 280) y: (170)`,`show`,`repeat until < (y position) < -170 >`,`    change y by (-4)`,`    if < touching [Basket] > then`,`        change [score] by (point)`,`        add (costume name) to [basket]`,`        delete this clone`,`delete this clone`],
+pj4:[`# Stage – nối tiếp vào cuối khối when started ở Bước 2`,`repeat until < (time) = 0 >`,`    wait (1) seconds`,`    change [time] by (-1)`,`set [playing] to (false)`,`broadcast [gameOver]`,`# Fruit`,`when I receive [gameOver]`,`delete this clone`,`# Grandma`,`when I receive [gameOver]`,`if < < [basket] contains [Apple] > and < < [basket] contains [Banana] > and < [basket] contains [Orange] > > > then`,`    say [Đủ đồ rồi, cảm ơn cháu!]`,`else`,`    say [Còn thiếu món, cháu thử lại nhé!]`]
+};
+
+/* ---------- the 20 errors ----------
+   code line prefixes:  "# " actor label · "! " context note (not clickable) · "% " clickable note
+   bad: list of clickable line indexes that count as the error, and/or "m" (= a block is missing)
+   fixed: code after the fix; lines starting with "+ " are the new/changed blocks          */
+const ERR = [
+/* ---- 1 · Coordinate ---- */
+{id:`1.1`,c:1,title:`Robot đi lạc`,
+ want:`đặt Robot ở góc <b>trên, bên trái</b>.`,got:`Robot lại xuất hiện ở góc <b>dưới, bên phải</b>.`,
+ code:[`when started`,`go to x: (100) y: (-100)`],bad:[1],
+ hint:`Nhìn dấu của hai con số. x âm thì ở bên nào? y âm thì ở trên hay dưới?`,
+ opts:[{t:`<code>go to x: (-100) y: (100)</code>`,ok:1},
+       {t:`<code>go to x: (100) y: (100)</code>`,why:`x = 100 vẫn là bên phải.`},
+       {t:`<code>go to x: (-100) y: (-100)</code>`,why:`y = −100 vẫn là phía dưới.`}],
+ explain:`Minh đặt ngược dấu: x = 100 là bên <b>phải</b>, y = −100 là phía <b>dưới</b>. Góc trên bên trái cần x âm và y dương.`,
+ fixed:[`when started`,`+ go to x: (-100) y: (100)`]},
+{id:`1.2`,c:1,title:`Bấm lên mà đi ngang`,
+ want:`bấm phím mũi tên <b>lên</b> thì nhân vật đi lên.`,got:`nhân vật lại đi <b>sang phải</b>.`,
+ code:[`when [up arrow] key pressed`,`change x by (40)`],bad:[1],
+ hint:`x là chiều ngang hay chiều dọc?`,
+ opts:[{t:`<code>change y by (40)</code>`,ok:1},
+       {t:`<code>change x by (-40)</code>`,why:`Vẫn là x, nên nhân vật đi sang trái chứ không đi lên.`},
+       {t:`<code>change y by (-40)</code>`,why:`Đúng là y, nhưng số âm làm nhân vật đi <b>xuống</b>.`}],
+ explain:`x là chiều ngang. Muốn đi lên phải đổi <b>y</b>, và dùng số <b>dương</b>.`,
+ fixed:[`when [up arrow] key pressed`,`+ change y by (40)`]},
+{id:`1.3`,c:1,title:`Bấm mãi không đi`,
+ want:`bấm phím <b>trái</b> thì nhân vật đi sang trái, nhưng không ra khỏi mép.`,got:`bấm thế nào nhân vật cũng <b>đứng yên</b>.`,
+ code:[`when [left arrow] key pressed`,`if < (x position) < -300 > then`,`    change x by (-40)`],bad:[1],
+ hint:`Nhân vật đang đứng ở giữa stage (x = 0). Thử thay x = 0 vào điều kiện: 0 có nhỏ hơn −300 không?`,
+ opts:[{t:`<code>if &lt; (x position) &gt; -300 &gt; then</code>`,ok:1},
+       {t:`<code>if &lt; (x position) &lt; 300 &gt; then</code>`,why:`Điều kiện này chặn mép <b>phải</b>. Đi sang trái thì nhân vật vẫn ra khỏi mép trái được.`},
+       {t:`Đổi thành <code>change x by (40)</code>`,why:`Vẫn không chạy, vì điều kiện vẫn sai. Mà nếu chạy thì nhân vật lại đi sang phải.`}],
+ explain:`Điều kiện bị ngược. Nhân vật ở x = 0, mà 0 không nhỏ hơn −300, nên lệnh bước không bao giờ chạy. Chỉ bước khi còn chỗ bên trái, tức x <b>lớn hơn</b> −300.`,
+ fixed:[`when [left arrow] key pressed`,`+ if < (x position) > -300 > then`,`    change x by (-40)`]},
+{id:`1.4`,c:1,title:`Nhân vật bị khuất một nửa`,
+ want:`nhân vật đi xuyên mép phải thì hiện ra ở mép trái.`,got:`khi hiện ra, nhân vật <b>bị khuất mất một nửa</b> ngoài stage.`,
+ code:[`when [right arrow] key pressed`,`if < (x position) < 300 > then`,`    change x by (40)`,`else`,`    change x by (-640)`],bad:[4],
+ hint:`Từ x = 300 lùi 640 thì về x bằng bao nhiêu? Mép trái là −320.`,
+ opts:[{t:`<code>change x by (-600)</code>`,ok:1},
+       {t:`<code>change x by (-320)</code>`,why:`Từ 300 lùi 320 thì về x = −20, tức là gần giữa stage chứ chưa tới mép trái.`},
+       {t:`<code>change x by (640)</code>`,why:`Số dương làm nhân vật đi tiếp sang phải, ra hẳn ngoài stage.`}],
+ explain:`Từ x = 300 lùi 640 thì về x = −340, ra ngoài mép trái. Lùi <b>600</b> thì về x = −300, đúng ô đầu tiên bên trái.`,
+ fixed:[`when [right arrow] key pressed`,`if < (x position) < 300 > then`,`    change x by (40)`,`else`,`+     change x by (-600)`]},
+
+/* ---- 2 · Variable ---- */
+{id:`2.1`,c:2,title:`Đếm ngược siêu tốc`,
+ want:`đếm ngược 10 giây rồi nói "Hết giờ!".`,got:`chương trình nói "Hết giờ!" <b>ngay lập tức</b>.`,
+ code:[`when started`,`set [time] to (10)`,`repeat until < (time) = 0 >`,`    change [time] by (-1)`,`say [Hết giờ!]`],bad:[`m`],
+ hint:`Vòng lặp chạy rất nhanh. Có khối nào làm máy <b>chờ</b> không?`,
+ opts:[{t:`Thêm <code>wait (1) seconds</code> vào <b>trong</b> vòng lặp`,ok:1},
+       {t:`Đổi <code>set [time] to (10)</code> thành <code>set [time] to (100)</code>`,why:`Máy vẫn trừ 100 lần trong nháy mắt.`},
+       {t:`Thêm <code>wait (1) seconds</code> <b>sau</b> khối <code>say</code>`,why:`Lúc đó đã đếm xong rồi, chờ sau cũng không giúp gì.`}],
+ explain:`Vòng lặp không chờ gì cả, nên máy trừ 10 lần trong nháy mắt. Mỗi vòng phải chờ 1 giây.`,
+ fixed:[`when started`,`set [time] to (10)`,`repeat until < (time) = 0 >`,`+     wait (1) seconds`,`    change [time] by (-1)`,`say [Hết giờ!]`]},
+{id:`2.2`,c:2,title:`Điểm không về 0`,
+ want:`mỗi lần chơi, điểm bắt đầu từ 0.`,got:`lần chơi đầu được 15 điểm; lần chơi thứ hai điểm lại <b>bắt đầu từ 15</b>.`,
+ code:[`when started`,`show variable [score]`,`forever`,`    if < touching [Coin] > then`,`        change [score] by (1)`],bad:[`m`],
+ hint:`Khi lần chơi mới bắt đầu, chiếc hộp <code>score</code> đang chứa gì?`,
+ opts:[{t:`Thêm <code>set [score] to (0)</code> ngay sau <code>when started</code>`,ok:1},
+       {t:`Đổi <code>change [score] by (1)</code> thành <code>set [score] to (1)</code>`,why:`Lúc đó điểm lúc nào cũng chỉ là 1, không cộng dồn được.`},
+       {t:`Xóa khối <code>show variable [score]</code>`,why:`Chỉ là không hiện điểm nữa, chứ chiếc hộp vẫn giữ số 15.`}],
+ explain:`Minh quên đặt lại giá trị ban đầu, nên chiếc hộp vẫn còn số của lần trước. Luôn <code>set</code> biến khi bắt đầu.`,
+ fixed:[`when started`,`+ set [score] to (0)`,`show variable [score]`,`forever`,`    if < touching [Coin] > then`,`        change [score] by (1)`]},
+{id:`2.3`,c:2,title:`Hòa quá sớm`,
+ want:`Robot nói "Hòa!" khi <b>cả hai</b> người đều hết 20 nước đi.`,got:`một người vẫn còn nước mà Robot <b>đã nói "Hòa!"</b>.`,
+ code:[`wait until < < (movesX) = 0 > or < (movesO) = 0 > >`,`say [Hòa!]`],bad:[0],
+ hint:`<code>or</code> nghĩa là "cả hai" hay "chỉ cần một"?`,
+ opts:[{t:`Đổi <code>or</code> thành <code>and</code>`,ok:1},
+       {t:`Đổi <code>= 0</code> thành <code>= 20</code>`,why:`Lúc mới bắt đầu, cả hai đều có 20 nước, nên Robot sẽ nói "Hòa!" ngay.`},
+       {t:`Đổi <code>say</code> thành <code>think</code>`,why:`Chỉ đổi cách hiện chữ, Robot vẫn báo hòa quá sớm.`}],
+ explain:`<code>or</code> nghĩa là "chỉ cần một người hết nước". Muốn <b>cả hai</b> cùng hết thì dùng <code>and</code>.`,
+ fixed:[`+ wait until < < (movesX) = 0 > and < (movesO) = 0 > >`,`say [Hòa!]`]},
+{id:`2.4`,c:2,title:`Cừu không chịu đứng yên`,
+ want:`khi trò chơi kết thúc, Minh <code>set [motion] to (false)</code> để khóa chú cừu.`,got:`bấm phím thì cừu <b>vẫn chạy</b>.`,
+ code:[`# Cừu`,`forever`,`    if < key [right arrow] pressed? > then`,`        change x by (5)`],bad:[`m`,2],
+ hint:`Code của cừu có chỗ nào xem đèn hiệu <code>motion</code> không?`,
+ opts:[{t:`Đặt lệnh đi vào trong <code>if &lt; (motion) = true &gt;</code>`,ok:1},
+       {t:`Đổi <code>change x by (5)</code> thành <code>change x by (0)</code>`,why:`Lúc đó cừu không bao giờ đi được, kể cả khi đang chơi.`},
+       {t:`Thêm <code>set [motion] to (true)</code> vào trong <code>forever</code>`,why:`Như vậy đèn hiệu luôn bị bật lại, càng không khóa được cừu.`}],
+ explain:`Đặt đèn hiệu thành <code>false</code> chưa đủ: code của cừu phải <b>xem</b> đèn hiệu trước khi đi.`,
+ fixed:[`# Cừu`,`forever`,`+     if < (motion) = true > then`,`        if < key [right arrow] pressed? > then`,`            change x by (5)`]},
+
+/* ---- 3 · Signal ---- */
+{id:`3.1`,c:3,title:`Gửi quà không ai nhận`,
+ want:`Adam bấm gửi quà thì hộp quà bay sang Eszti.`,got:`hộp quà <b>không bay đi</b>.`,
+ code:[`# Adam`,`when this actor clicked`,`broadcast [gift-send]`,`# Hộp quà`,`when I receive [giftsend]`,`show`,`glide (1) secs to [Eszti]`],bad:[2,4],
+ hint:`Đọc thật kỹ tên signal ở chỗ gửi và chỗ nhận, từng chữ một.`,
+ opts:[{t:`Dùng <b>cùng một tên</b> signal ở cả hai nơi, ví dụ <code>gift-send</code>`,ok:1},
+       {t:`Thêm <code>wait (1) seconds</code> trước <code>broadcast</code>`,why:`Chờ bao lâu thì tên vẫn khác nhau, hộp quà vẫn không nghe thấy.`},
+       {t:`Đổi <code>broadcast</code> của Adam thành <code>when I receive</code>`,why:`Như vậy chẳng còn ai phát loa nữa.`}],
+ explain:`<code>gift-send</code> và <code>giftsend</code> là hai signal khác nhau. Mẹo: chọn tên signal từ danh sách có sẵn, đừng gõ lại.`,
+ fixed:[`# Adam`,`when this actor clicked`,`broadcast [gift-send]`,`# Hộp quà`,`+ when I receive [gift-send]`,`show`,`glide (1) secs to [Eszti]`]},
+{id:`3.2`,c:3,title:`Trò phản xạ dừng sớm`,
+ want:`trò phản xạ chạy lần lượt 3 cặp con vật rồi mới chấm điểm.`,got:`chỉ cặp thứ nhất chạy, rồi trò chơi <b>chấm điểm luôn</b>.`,
+ code:[`# Guess_1`,`when I receive [choose_1]`,`show`,`repeat until < not < (guess_1) = 0 > >`,`    next costume`,`    wait (0.1) seconds`,`switch costume to (guess_1)`,`broadcast [evaluation]`],bad:[7],
+ hint:`Guess_1 chạy xong thì phải "trao gậy" cho ai?`,
+ opts:[{t:`<code>broadcast [roll_2]</code>`,ok:1},
+       {t:`<code>broadcast [choose_1]</code>`,why:`Guess_1 sẽ tự gọi lại chính mình, cặp thứ hai vẫn không bắt đầu.`},
+       {t:`<code>broadcast [roll_1]</code>`,why:`Cặp thứ nhất sẽ chạy lại từ đầu.`}],
+ explain:`Guess_1 trao gậy nhầm người. Nó phải gửi <code>roll_2</code> để cặp thứ hai bắt đầu. Chỉ Guess_3 (người chạy cuối) mới gửi <code>evaluation</code>.`,
+ fixed:[`# Guess_1`,`when I receive [choose_1]`,`show`,`repeat until < not < (guess_1) = 0 > >`,`    next costume`,`    wait (0.1) seconds`,`switch costume to (guess_1)`,`+ broadcast [roll_2]`]},
+{id:`3.3`,c:3,title:`Vẹt cũng cảm ơn`,
+ want:`chỉ <b>Eszti</b> nói "Cảm ơn!" khi nhận quà.`,got:`con <b>vẹt</b> cũng nói "Cảm ơn!" cùng lúc.`,
+ code:[`# Eszti`,`when I receive [gift-receive]`,`say [Cảm ơn!] for (2) seconds`,`# Vẹt`,`when I receive [gift-receive]`,`say [Cảm ơn!] for (2) seconds`],bad:[4,5],
+ hint:`Một signal được phát ra thì những ai nghe thấy?`,
+ opts:[{t:`Xóa khối <code>when I receive [gift-receive]</code> của Vẹt`,ok:1},
+       {t:`Đổi tên signal của Eszti thành <code>thanks</code>`,why:`Lúc đó Eszti không nghe thấy nữa, còn vẹt thì vẫn cảm ơn.`},
+       {t:`Thêm <code>wait (1) seconds</code> vào code của Vẹt`,why:`Vẹt chỉ cảm ơn muộn hơn một chút thôi.`}],
+ explain:`Một người phát loa thì <b>mọi</b> nhân vật có <code>when I receive</code> đúng tên đều nghe. Nếu vẹt cần làm việc khác, cho vẹt nghe một signal riêng, ví dụ <code>parrot-fly</code>.`,
+ fixed:[`# Eszti`,`when I receive [gift-receive]`,`say [Cảm ơn!] for (2) seconds`,`# Vẹt`,`+ when I receive [parrot-fly]`,`+ show`]},
+{id:`3.4`,c:3,title:`Thắng rồi lại thua`,
+ want:`thắng thì hiện "Winner".`,got:`màn hình hiện "Winner", nhưng vài giây sau lại đổi thành <b>"Game Over"</b>.`,
+ code:[`# Stage – khối 1`,`when started`,`wait until < (score) > 19 >`,`broadcast [win]`,`# Stage – khối 2`,`when started`,`wait until < (time) = 0 >`,`broadcast [lose]`],bad:[6,7],
+ hint:`Thắng rồi thì đồng hồ có dừng không? Khi hết giờ, khối 2 sẽ làm gì?`,
+ opts:[{t:`Dùng đèn hiệu <code>playing</code>: thắng thì đặt <code>playing</code> = false; chỉ gửi <code>lose</code> khi <code>playing</code> vẫn là true`,ok:1},
+       {t:`Xóa cả khối 2`,why:`Lúc đó người chơi không bao giờ thua được, kể cả khi hết giờ.`},
+       {t:`Đổi <code>broadcast [win]</code> thành <code>broadcast [lose]</code>`,why:`Người chơi thắng mà lại báo thua!`}],
+ explain:`Thắng rồi nhưng đồng hồ vẫn chạy, nên hết giờ Stage vẫn phát loa <code>lose</code>. Đèn hiệu <code>playing</code> giúp Stage biết trò chơi đã kết thúc. (Nhớ <code>set [playing] to (true)</code> khi bắt đầu.)`,
+ fixed:[`# Stage – khối 1`,`when started`,`wait until < (score) > 19 >`,`+ set [playing] to (false)`,`broadcast [win]`,`# Stage – khối 2`,`when started`,`wait until < (time) = 0 >`,`+ if < (playing) = true > then`,`+     broadcast [lose]`]},
+
+/* ---- 4 · Clone ---- */
+{id:`4.1`,c:4,title:`Có một quả bóng đứng yên`,
+ want:`tạo 5 clone bóng bay khắp stage.`,got:`trên màn hình có <b>6 quả</b>, trong đó một quả <b>đứng yên</b> ở giữa.`,
+ code:[`# Bản gốc`,`when started`,`repeat (5)`,`    create clone of myself`,`# Clone`,`when I start as a clone`,`go to x: (pick random -300 to 300) y: (pick random -160 to 160)`,`show`,`forever`,`    move (10) steps`,`    if on edge, bounce`],bad:[`m`],
+ hint:`Quả bóng đứng yên đó là ai? Bản gốc hay clone?`,
+ opts:[{t:`Thêm <code>hide</code> ngay sau <code>when started</code> của bản gốc`,ok:1},
+       {t:`Đổi <code>repeat (5)</code> thành <code>repeat (4)</code>`,why:`Lúc đó chỉ còn 4 quả bay, và bản gốc vẫn đứng yên giữa stage.`},
+       {t:`Xóa khối <code>show</code> của clone`,why:`Các clone sẽ bị ẩn, chỉ còn thấy mỗi quả đứng yên.`}],
+ explain:`Quả đứng yên chính là <b>bản gốc</b> ("nhà máy"). Bản gốc không chạy code của clone nên không di chuyển. Hãy ẩn nó đi.`,
+ fixed:[`# Bản gốc`,`when started`,`+ hide`,`repeat (5)`,`    create clone of myself`]},
+{id:`4.2`,c:4,title:`Cá sinh sôi quá nhanh`,
+ want:`mỗi lần bấm space, bạch tuộc ném <b>1</b> con cá.`,got:`bấm lần đầu ra 1 con, lần hai ra 2 con, lần ba ra 4 con… <b>tăng gấp đôi</b>.`,
+ code:[`# Fish`,`when [space] key pressed`,`create clone of myself`],bad:[1,2],
+ hint:`Các clone cá có nghe thấy phím space không?`,
+ opts:[{t:`Cho <b>bản gốc</b> canh phím: <code>when started</code> → <code>forever</code> → <code>if &lt; key [space] pressed? &gt;</code> → <code>create clone of myself</code>`,ok:1},
+       {t:`Thêm <code>wait (1) seconds</code> sau <code>create clone of myself</code>`,why:`Mọi clone vẫn nghe phím space và vẫn tạo thêm clone, chỉ chậm hơn thôi.`},
+       {t:`Đổi <code>create clone of myself</code> thành <code>delete this clone</code>`,why:`Lúc đó bấm space là cá biến mất, không ném được con nào.`}],
+ explain:`Mọi clone cũng nghe phím space, nên con nào cũng tạo thêm clone. Clone <b>không</b> chạy <code>when started</code>, vì vậy đặt việc canh phím ở đó thì chỉ bản gốc làm.`,
+ fixed:[`# Fish (bản gốc)`,`+ when started`,`+ hide`,`+ forever`,`+     if < key [space] pressed? > then`,`+         create clone of myself`,`+         wait (0.3) seconds`]},
+{id:`4.3`,c:4,title:`Nhặt quà mà không có điểm`,
+ want:`cừu chạm quà thì được 1 điểm.`,got:`quà biến mất, nhưng <b>điểm không tăng</b>.`,
+ code:[`# Gift`,`when I start as a clone`,`show`,`forever`,`    if < touching [White sheep] > then`,`        delete this clone`,`        change [whiteScore] by (1)`],bad:[5,6],
+ hint:`Sau khi clone bị xóa, nó còn làm được việc gì nữa không?`,
+ opts:[{t:`Đổi chỗ: <code>change [whiteScore] by (1)</code> trước, <code>delete this clone</code> sau`,ok:1},
+       {t:`Xóa khối <code>delete this clone</code>`,why:`Quà không biến mất, cừu đứng đó sẽ được cộng điểm liên tục.`},
+       {t:`Đổi <code>touching [White sheep]</code> thành <code>touching [edge]</code>`,why:`Lúc đó quà chỉ biến mất khi chạm mép, chẳng liên quan tới cừu.`}],
+ explain:`Quà bị xóa <b>trước</b> khi kịp cộng điểm. Sau <code>delete this clone</code>, clone không chạy thêm lệnh nào nữa.`,
+ fixed:[`# Gift`,`when I start as a clone`,`show`,`forever`,`    if < touching [White sheep] > then`,`+         change [whiteScore] by (1)`,`+         delete this clone`]},
+{id:`4.4`,c:4,title:`Mọi quả bóng cùng một điểm`,
+ want:`<b>mỗi quả bóng có điểm riêng</b>, từ 1 đến 5.`,got:`mọi quả bóng đều hiện <b>cùng một con số</b>, và con số đó thay đổi liên tục.`,
+ code:[`% Biến [point] được tạo trên Stage (biến chung)`,`# Ball`,`when I start as a clone`,`set [point] to (pick random 1 to 5)`,`forever`,`    think (point)`],bad:[0],
+ hint:`Biến tạo trên Stage là "bảng điểm trên tường" hay "cuốn vở riêng"?`,
+ opts:[{t:`Tạo <code>point</code> là <b>biến riêng</b> trong code của Ball`,ok:1},
+       {t:`Đổi <code>pick random 1 to 5</code> thành <code>pick random 1 to 1</code>`,why:`Lúc đó mọi quả đều có 1 điểm, vẫn không có điểm riêng.`},
+       {t:`Đổi <code>think</code> thành <code>say</code>`,why:`Chỉ đổi cách hiện chữ, các quả vẫn dùng chung một biến.`}],
+ explain:`<code>point</code> là biến chung, nên mọi clone dùng chung một hộp: clone sau ghi đè số của clone trước. Biến riêng cho mỗi clone một cuốn vở.`,
+ fixed:[`+ % Biến [point] được tạo trong code của Ball (biến riêng)`,`# Ball`,`when I start as a clone`,`set [point] to (pick random 1 to 5)`,`forever`,`    think (point)`]},
+
+/* ---- 5 · List ---- */
+{id:`5.1`,c:5,title:`Tủ không chứa được gì`,
+ want:`Bà nhập các món cần mua, gõ "end" để kết thúc.`,got:`list <b>không lưu được món nào</b>.`,
+ code:[`when started`,`ask [Bà cần mua gì?] and wait`,`repeat until < (answer) = [end] >`,`    add (answer) to [shoppinglist]`,`    ask [Còn gì nữa không?] and wait`],bad:[`m`],
+ hint:`Trước khi cất đồ vào tủ, ta cần làm gì với chiếc tủ?`,
+ opts:[{t:`Thêm <code>set [shoppinglist] to (empty list)</code> ngay sau <code>when started</code>`,ok:1},
+       {t:`Đổi <code>add</code> thành <code>insert … at (1)</code>`,why:`Chèn hay thêm thì cũng cần có list trước đã.`},
+       {t:`Đổi <code>[end]</code> thành <code>[stop]</code>`,why:`Chỉ đổi chữ để kết thúc, list vẫn chưa được tạo.`}],
+ explain:`Minh chưa "mua tủ": biến chưa được đặt thành list rỗng nên chưa phải là list.`,
+ fixed:[`when started`,`+ set [shoppinglist] to (empty list)`,`ask [Bà cần mua gì?] and wait`,`repeat until < (answer) = [end] >`,`    add (answer) to [shoppinglist]`,`    ask [Còn gì nữa không?] and wait`]},
+{id:`5.2`,c:5,title:`Món quan trọng bị xếp cuối`,
+ want:`<b>chuối</b> đứng <b>đầu</b> danh sách.`,got:`chuối lại nằm ở <b>cuối</b>.`,
+ code:[`! List đang là [táo, cam]`,`add [chuối] to [shoppinglist]`],bad:[1],
+ hint:`<code>add</code> luôn thêm vào chỗ nào của list?`,
+ opts:[{t:`<code>insert [chuối] at (1) of [shoppinglist]</code>`,ok:1},
+       {t:`<code>replace item (1) of [shoppinglist] with [chuối]</code>`,why:`<code>replace</code> ghi đè lên táo: list thành [chuối, cam], mất táo.`},
+       {t:`Chạy <code>add [chuối]</code> hai lần`,why:`Chuối vẫn ở cuối, mà còn bị trùng.`}],
+ explain:`<code>add</code> luôn thêm vào <b>cuối</b>. <code>insert … at (1)</code> chèn vào ngăn số 1, các món khác lùi xuống.`,
+ fixed:[`+ insert [chuối] at (1) of [shoppinglist]`,`! Kết quả: [chuối, táo, cam]`]},
+{id:`5.3`,c:5,title:`Muốn đổi món mà list dài thêm`,
+ want:`<b>đổi cam thành lê</b> trong list [táo, cam].`,got:`list lại thành <b>[táo, lê, cam]</b>.`,
+ code:[`! List đang là [táo, cam]`,`insert [lê] at (2) of [shoppinglist]`],bad:[1],
+ hint:`<code>insert</code> là "chèn thêm" hay "thay thế"?`,
+ opts:[{t:`<code>replace item (2) of [shoppinglist] with [lê]</code>`,ok:1},
+       {t:`<code>add [lê] to [shoppinglist]</code>`,why:`Thêm lê vào cuối: [táo, cam, lê]. Cam vẫn còn.`},
+       {t:`<code>insert [lê] at (1) of [shoppinglist]</code>`,why:`Vẫn là chèn thêm: [lê, táo, cam].`}],
+ explain:`<code>insert</code> chèn thêm một món nên cam bị đẩy xuống. <code>replace</code> mới là <b>thay</b> món ở một ngăn.`,
+ fixed:[`+ replace item (2) of [shoppinglist] with [lê]`,`! Kết quả: [táo, lê]`]},
+{id:`5.4`,c:5,title:`Bà đọc mãi một món`,
+ want:`Bà đọc lần lượt cả danh sách.`,got:`Bà chỉ đọc <b>"táo, táo, táo…"</b>.`,
+ code:[`set [index] to (1)`,`repeat (length of [shoppinglist])`,`    say (item (index) of [shoppinglist]) for (1) seconds`],bad:[`m`],
+ hint:`"Ngón tay chỉ" <code>index</code> có lúc nào di chuyển sang ngăn khác không?`,
+ opts:[{t:`Thêm <code>change [index] by (1)</code> ở cuối vòng lặp`,ok:1},
+       {t:`Đổi <code>set [index] to (1)</code> thành <code>set [index] to (2)</code>`,why:`Bà sẽ đọc mãi món ở ngăn 2 thay vì ngăn 1.`},
+       {t:`Đổi <code>repeat</code> thành <code>forever</code>`,why:`Bà đọc "táo" mãi mãi, không bao giờ dừng.`}],
+ explain:`<code>index</code> không bao giờ thay đổi, nên lúc nào cũng chỉ vào ngăn 1. Mỗi vòng phải dời ngón tay sang ngăn tiếp theo.`,
+ fixed:[`set [index] to (1)`,`repeat (length of [shoppinglist])`,`    say (item (index) of [shoppinglist]) for (1) seconds`,`+     change [index] by (1)`]}
+];
+
+const CHECKS = [
+ `Tìm một điểm (x, y) trên stage`,`Giữ nhân vật không chạy ra ngoài stage`,`Dùng biến để đếm điểm, đếm giờ`,
+ `Dùng biến true/false để bật/tắt một việc`,`Gửi và nhận signal`,`Tạo clone và cho clone làm việc`,
+ `Phân biệt biến chung (global) và biến riêng (local)`,`Tạo list và thêm, sửa, lấy đồ trong list`];
+
+/* ---------- state ---------- */
+const KEY='lgs221_review_v1';
+let S={err:{},chk:{},ch:{},txt:{},big:false};
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- block rendering ---------- */
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* names that appear as dropdowns (variables, lists, signals, keys, actors, costumes) */
+const VARS=['score','time','lives','paused','speed','motion','movesX','movesO','playing','point','whiteScore','index','best','guess_1','next'];
+const LISTS=['shoppinglist','scores','basket','answers','list'];
+const DROPS=new Set([...VARS,...LISTS,'gift-send','giftsend','gift-receive','choose_1','roll_1','roll_2','evaluation','hello','reply','win','lose','gameOver','parrot-fly',
+ 'right arrow','left arrow','up arrow','space','p','Coin','Bomb','White sheep','Basket','Eszti','mouse-pointer','Winner','Game Over','edge']);
+function strip(h){return h.replace(/<[^>]*>/g,'').trim();}
+function chips(t){
+  let h=esc(t);
+  h=h.replace(/\[([^\[\]]*)\]/g,(m,c)=>DROPS.has(c)?`<span class="dd">${c}</span>`:`<span class="sq">${c}</span>`);
+  for(let k=0;k<6;k++){
+    const n=h.replace(/\(([^()]*)\)/g,(m,c)=>{
+      const s=strip(c);
+      if(VARS.includes(s))return `<span class="rp va">${c}</span>`;
+      if(/^[xy] position$/.test(s))return `<span class="rp mo">${c}</span>`;
+      if(s==='answer')return `<span class="rp se">${c}</span>`;
+      if(/^costume/.test(s))return `<span class="rp lo">${c}</span>`;
+      if(/^(length of|item |empty list)/.test(s))return `<span class="rp va">${c}</span>`;
+      if(/^(pick random|join)/.test(s)||/ [-+*] /.test(s))return `<span class="rp op">${c}</span>`;
+      return `<span class="rd">${c}</span>`;
+    });
+    if(n===h)break; h=n;
+  }
+  return h;
+}
+function cat(t){
+  if(/^when I start as a clone/.test(t))return'ct hat';
+  if(/^when /.test(t))return'ev hat';
+  if(/^broadcast/.test(t))return'ev';
+  if(/^(go to|glide|change x|change y|move |if on edge|turn |point )/.test(t))return'mo';
+  if(/^(show variable|set \[|change \[)/.test(t))return'va';
+  if(/^(say|think|show$|hide$|switch costume|next costume|set size)/.test(t))return'lo';
+  if(/^(if|else|repeat|forever|wait|create clone|delete this clone|stop)/.test(t))return'ct';
+  if(/^ask/.test(t))return'se';
+  if(/^(add |insert |replace item|delete \()/.test(t))return'li';
+  if(/^pen/.test(t))return'pe';
+  return'ot';
+}
+function renderLines(el,lines,opts={}){
+  el.innerHTML='';
+  lines.forEach((raw,i)=>{
+    let isNew=false, s=raw;
+    if(s.startsWith('+ ')){isNew=true;s=s.slice(2);}
+    if(s.startsWith('# ')){const d=document.createElement('div');d.className='lab';d.textContent='🎭 '+s.slice(2);el.appendChild(d);return;}
+    if(s.startsWith('! ')){const d=document.createElement('div');d.className='ctx';d.innerHTML='📝 '+chips(s.slice(2));el.appendChild(d);return;}
+    const m=s.match(/^ */); const ind=Math.floor(m[0].length/4); const t=s.trim();
+    const d=document.createElement('div');
+    if(t.startsWith('% ')){d.className='bl nt';d.innerHTML='📌 '+chips(t.slice(2));}
+    else{d.className='bl '+cat(t);d.innerHTML=chips(t);}
+    d.style.marginLeft=(ind*28)+'px';
+    if(isNew)d.classList.add('new');
+    if(opts.clickable){d.classList.add('cl');d.dataset.i=i;}
+    el.appendChild(d);
+  });
+}
+document.querySelectorAll('.blk[data-k]').forEach(el=>renderLines(el,EX[el.dataset.k]||[]));
+
+/* ---------- error cards ---------- */
+function seededOrder(id,n){const a=[...Array(n).keys()];let x=0;for(const ch of id)x=(x*31+ch.charCodeAt(0))%997;for(let i=a.length-1;i>0;i--){x=(x*73+19)%997;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildErr(e){
+  const st=S.err[e.id]||{};
+  const card=document.createElement('div');card.className='err';card.id='e'+e.id.replace('.','_');
+  card.innerHTML=`
+    <div class="top"><span class="ttl">Lỗi ${e.id} · ${e.title}</span><span class="badge">Chưa sửa</span></div>
+    <div class="story">🙋 Minh muốn ${e.want}<br>😮 Nhưng ${e.got}</div>
+    <div class="step s1">Bước 1 · Bấm vào khối bị sai</div>
+    <div class="blk pick"></div>
+    <button class="miss">➕ Không có khối nào sai — code đang <b>thiếu</b> một khối</button>
+    <div class="fb f1"></div><div class="hint h1 hidden"></div>
+    <div class="step s2 off">Bước 2 · Chọn cách sửa đúng</div>
+    <div class="opts"></div>
+    <div class="fb f2"></div>
+    <div class="why hidden"></div>`;
+  const pick=card.querySelector('.pick'), miss=card.querySelector('.miss'), f1=card.querySelector('.f1'), h1=card.querySelector('.h1');
+  const s2=card.querySelector('.s2'), optsEl=card.querySelector('.opts'), f2=card.querySelector('.f2'), why=card.querySelector('.why'), badge=card.querySelector('.badge');
+  renderLines(pick,e.code,{clickable:true});
+  let step1Done=false, wrong1=0, wrong2=0, done=false;
+
+  const order=seededOrder(e.id,e.opts.length);
+  const btns=order.map(k=>{const o=e.opts[k];const b=document.createElement('button');b.className='opt';b.innerHTML=o.t;b.disabled=true;b.dataset.k=k;optsEl.appendChild(b);return b;});
+
+  function markStep1(){
+    step1Done=true; s2.classList.remove('off'); btns.forEach(b=>b.disabled=false);
+    pick.querySelectorAll('.wrong').forEach(b=>b.classList.remove('wrong')); miss.classList.remove('wrong');
+    pick.querySelectorAll('.bl.cl').forEach(b=>{if(e.bad.includes(+b.dataset.i))b.classList.add('right');});
+    if(e.bad.includes('m'))miss.classList.add('right');
+  }
+  function finish(first){
+    done=true; card.classList.add('solved');
+    badge.textContent=first?'⭐ Đã sửa':'✓ Đã sửa'; badge.classList.add('ok');
+    btns.forEach(b=>{b.disabled=true; if(e.opts[+b.dataset.k].ok)b.classList.add('right');});
+    why.classList.remove('hidden');
+    why.innerHTML=`<b>Vì sao?</b> ${e.explain}<div style="margin-top:8px;font-weight:700">Code sau khi sửa (khối viền xanh là chỗ thay đổi):</div><div class="blk fx"></div>`;
+    renderLines(why.querySelector('.fx'),e.fixed);
+    updateProgress();
+  }
+  function wrong(el){el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');}
+
+  pick.addEventListener('click',ev=>{
+    const b=ev.target.closest('.bl.cl'); if(!b||step1Done)return;
+    if(e.bad.includes(+b.dataset.i)){
+      f1.className='fb f1 ok';f1.textContent='✔ Đúng rồi! Lỗi nằm ở đây. Giờ chọn cách sửa nhé.';markStep1();
+    }else{
+      wrong1++;wrong(b);f1.className='fb f1 no';
+      f1.textContent=e.bad.includes('m')?'✘ Khối này không sai. Thử nghĩ xem code có đang thiếu gì không?':'✘ Khối này không gây ra lỗi. Thử khối khác nhé!';
+      if(wrong1>=2){h1.classList.remove('hidden');h1.innerHTML='💡 Gợi ý: '+e.hint;}
+    }
+  });
+  miss.addEventListener('click',()=>{
+    if(step1Done)return;
+    if(e.bad.includes('m')){f1.className='fb f1 ok';f1.textContent='✔ Đúng rồi! Code đang thiếu một khối. Giờ chọn cách sửa nhé.';markStep1();}
+    else{wrong1++;wrong(miss);f1.className='fb f1 no';f1.textContent='✘ Không phải thiếu khối đâu — có một khối đang bị sai. Bấm vào nó nhé!';
+      if(wrong1>=2){h1.classList.remove('hidden');h1.innerHTML='💡 Gợi ý: '+e.hint;}}
+  });
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(done||!step1Done)return;
+    const o=e.opts[+b.dataset.k];
+    if(o.ok){
+      f2.className='fb f2 ok';f2.textContent='🎉 Chính xác!';
+      const first=(wrong1===0&&wrong2===0);
+      S.err[e.id]={solved:true,star:first};save();finish(first);
+    }else{
+      wrong2++;b.classList.add('wrong');b.disabled=true;f2.className='fb f2 no';f2.innerHTML='✘ Chưa đúng: '+o.why;
+    }
+  }));
+
+  if(st.solved){f1.className='fb f1 ok';f1.textContent='✔ Bạn đã tìm ra lỗi này.';markStep1();f2.className='fb f2 ok';f2.textContent='🎉 Chính xác!';finish(!!st.star);}
+  return card;
+}
+[1,2,3,4,5].forEach(c=>{const box=document.getElementById('err'+c);ERR.filter(e=>e.c===c).forEach(e=>box.appendChild(buildErr(e)));});
+
+/* ---------- challenges ---------- */
+document.querySelectorAll('.ch[data-ch]').forEach(ch=>{
+  const b=document.createElement('button');b.className='donebtn';ch.appendChild(b);
+  const paint=()=>{const on=!!S.ch[ch.dataset.ch];ch.classList.toggle('done',on);b.textContent=on?'✓ Mình đã làm xong':'☐ Mình đã làm xong';};
+  b.addEventListener('click',()=>{S.ch[ch.dataset.ch]=!S.ch[ch.dataset.ch];save();paint();updateProgress();});
+  paint();
+});
+
+/* ---------- checklist ---------- */
+const tbl=document.getElementById('checkTable');
+CHECKS.forEach((txt,r)=>{
+  const tr=document.createElement('tr');tr.innerHTML=`<td>${txt}</td><td></td><td></td>`;
+  ['b','a'].forEach((col,ci)=>{
+    const wrap=document.createElement('div');wrap.className='rate';
+    ['😀','🙂','🤔'].forEach(em=>{
+      const bt=document.createElement('button');bt.textContent=em;bt.title=em;
+      const k=col+r;
+      if(S.chk[k]===em)bt.classList.add('on');
+      bt.addEventListener('click',()=>{S.chk[k]=(S.chk[k]===em?null:em);save();wrap.querySelectorAll('button').forEach(x=>x.classList.toggle('on',S.chk[k]===x.textContent));});
+      wrap.appendChild(bt);
+    });
+    tr.children[ci+1].appendChild(wrap);
+  });
+  tbl.appendChild(tr);
+});
+
+/* ---------- reflections ---------- */
+document.querySelectorAll('textarea[data-t]').forEach(t=>{
+  t.value=S.txt[t.dataset.t]||'';
+  t.addEventListener('input',()=>{S.txt[t.dataset.t]=t.value;save();});
+});
+
+/* ---------- progress ---------- */
+function updateProgress(){
+  const solved=ERR.filter(e=>S.err[e.id]&&S.err[e.id].solved).length;
+  const stars=ERR.filter(e=>S.err[e.id]&&S.err[e.id].star).length;
+  const totalCh=document.querySelectorAll('.ch[data-ch]').length;
+  const doneCh=[...document.querySelectorAll('.ch[data-ch]')].filter(c=>S.ch[c.dataset.ch]).length;
+  document.getElementById('progTxt').textContent=solved+'/'+ERR.length;
+  document.getElementById('progBar').style.width=(solved/ERR.length*100)+'%';
+  document.getElementById('rErr').textContent=solved+'/'+ERR.length;
+  document.getElementById('rStar').textContent=stars;
+  document.getElementById('rCh').textContent=doneCh+'/'+totalCh;
+}
+updateProgress();
+
+/* ---------- tools ---------- */
+if(S.big)document.body.classList.add('big');
+document.getElementById('bigBtn').addEventListener('click',()=>{S.big=!S.big;document.body.classList.toggle('big',S.big);save();});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!window.confirm('Xóa hết bài làm và làm lại từ đầu?'))return;
+  try{localStorage.removeItem(KEY);}catch(e){} location.reload();
+});
+</script>
+</body>
+</html>
